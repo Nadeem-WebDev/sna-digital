@@ -66,7 +66,7 @@ export const AboutSection = () => {
                   <GraduationCap className="w-5 h-5 shrink-0 text-amber-500" /> B.E. Information Technology (2025)
               </div>
               <div className="px-4 md:px-5 py-3 bg-inset border border-contrast/10 rounded-xl flex items-center gap-3 text-sm md:text-base text-fg-soft font-medium">
-                  <Briefcase className="w-5 h-5 shrink-0 text-rose-500" /> Software Programming Intern
+                  <Briefcase className="w-5 h-5 shrink-0 text-rose-500" /> Full Stack Developer (Intern)
               </div>
             </div>
           </motion.div>
