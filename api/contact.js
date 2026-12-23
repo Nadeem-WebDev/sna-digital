@@ -3,7 +3,23 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: 'Method not allowed' });
   }
 
-  const { name, email, message } = req.body;
+  if (!req.body || typeof req.body !== 'object') {
+    return res.status(400).json({ error: 'Invalid request body' });
+  }
+
+  const name = typeof req.body.name === 'string' ? req.body.name.trim() : '';
+  const email = typeof req.body.email === 'string' ? req.body.email.trim() : '';
+  const message = typeof req.body.message === 'string' ? req.body.message.trim() : '';
+
+  if (!name || !email || !message) {
+    return res.status(400).json({ error: 'Name, email, and message are required' });
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return res.status(400).json({ error: 'Please provide a valid email address' });
+  }
+  if (name.length > 100 || email.length > 254 || message.length > 5000) {
+    return res.status(400).json({ error: 'Input exceeds maximum allowed length' });
+  }
 
   // Pulling all keys from Vercel environment
   const serviceId = process.env.EMAILJS_SERVICE_ID;

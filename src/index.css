@@ -74,15 +74,7 @@ body {
   color: var(--fg);
   font-family: 'Inter', -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
-  text-align: justify;
   overflow-x: hidden;
-}
-
-/* Narrow lines only fit a few words, so justifying opens big gaps between them */
-@media (max-width: 767px) {
-  body {
-    text-align: left;
-  }
 }
 
 html {

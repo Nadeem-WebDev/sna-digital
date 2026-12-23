@@ -1,5 +1,7 @@
-import { useMotionTemplate, useMotionValue, useTransform } from 'framer-motion';
+import { useMotionValue, useSpring } from 'framer-motion';
 import { useState, useCallback, useEffect } from 'react';
+
+const SPRING_CONFIG = { stiffness: 280, damping: 20, mass: 0.4 };
 
 export const useMousePosition = () => {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
@@ -19,67 +21,6 @@ export const useMousePosition = () => {
   return mousePosition;
 };
 
-export const useMagneticButton = () => {
-  const x = useMotionValue(0);
-  const y = useMotionValue(0);
-
-  const handleMouseMove = (e) => {
-    const buttonRect = e.currentTarget.getBoundingClientRect();
-    const centerX = buttonRect.left + buttonRect.width / 2;
-    const centerY = buttonRect.top + buttonRect.height / 2;
-
-    const distance = Math.sqrt(
-      Math.pow(e.clientX - centerX, 2) + Math.pow(e.clientY - centerY, 2)
-    );
-
-    const maxDistance = 100;
-    if (distance < maxDistance) {
-      x.set((e.clientX - centerX) * 0.2);
-      y.set((e.clientY - centerY) * 0.2);
-    }
-  };
-
-  const handleMouseLeave = () => {
-    x.set(0);
-    y.set(0);
-  };
-
-  return { x, y, handleMouseMove, handleMouseLeave };
-};
-
-export const useScrollTrigger = (ref, options = {}) => {
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          // Optionally stop observing after first trigger
-          if (options.once) observer.unobserve(entry.target);
-        }
-      },
-      {
-        threshold: options.threshold || 0.2,
-        margin: options.margin || '0px',
-        ...options,
-      }
-    );
-
-    if (ref.current) {
-      observer.observe(ref.current);
-    }
-
-    return () => {
-      if (ref.current) {
-        observer.unobserve(ref.current);
-      }
-    };
-  }, [ref, options]);
-
-  return isVisible;
-};
-
 export const useReducedMotionPreference = () => {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
@@ -96,4 +37,44 @@ export const useReducedMotionPreference = () => {
   }, []);
 
   return prefersReducedMotion;
+};
+
+export const useMagneticButton = ({ strength = 0.28, maxOffset = 14 } = {}) => {
+  const prefersReducedMotion = useReducedMotionPreference();
+  const x = useMotionValue(0);
+  const y = useMotionValue(0);
+  const springX = useSpring(x, SPRING_CONFIG);
+  const springY = useSpring(y, SPRING_CONFIG);
+
+  const onMouseMove = useCallback(
+    (e) => {
+      if (prefersReducedMotion) return;
+      if (typeof window !== 'undefined' && !window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        return;
+      }
+
+      const rect = e.currentTarget.getBoundingClientRect();
+      // Subtract current spring offset so the pull is calculated from the resting center
+      const offsetX = (e.clientX - (rect.left + rect.width / 2 - springX.get())) * strength;
+      const offsetY = (e.clientY - (rect.top + rect.height / 2 - springY.get())) * strength;
+
+      x.set(Math.max(-maxOffset, Math.min(maxOffset, offsetX)));
+      y.set(Math.max(-maxOffset, Math.min(maxOffset, offsetY)));
+    },
+    [prefersReducedMotion, strength, maxOffset, x, y, springX, springY]
+  );
+
+  const onMouseLeave = useCallback(() => {
+    x.set(0);
+    y.set(0);
+  }, [x, y]);
+
+  useEffect(() => {
+    if (prefersReducedMotion) {
+      x.set(0);
+      y.set(0);
+    }
+  }, [prefersReducedMotion, x, y]);
+
+  return { style: { x: springX, y: springY }, onMouseMove, onMouseLeave };
 };

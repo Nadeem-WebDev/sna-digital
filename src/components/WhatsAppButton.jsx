@@ -1,8 +1,10 @@
 import { motion } from 'framer-motion';
 import { FaWhatsapp } from 'react-icons/fa';
 import ReactGA from 'react-ga4';
+import { useMagneticButton } from '../hooks/useAnimations';
 
 export const WhatsAppButton = () => {
+  const magnetic = useMagneticButton({ strength: 0.3, maxOffset: 12 });
   // Your phone number (must include country code without the '+')
   const phoneNumber = "918972469383"; 
   
@@ -27,7 +29,8 @@ export const WhatsAppButton = () => {
       target="_blank"
       rel="noopener noreferrer"
       onClick={handleWhatsAppClick}
-      className="fixed bottom-25 right-8 md:bottom-10 md:right-10 z-[100] group flex items-center justify-center"
+      {...magnetic}
+      className="fixed bottom-25 right-8 md:bottom-10 md:right-10 z-[100] group flex items-center justify-center will-change-transform"
       initial={{ scale: 0, opacity: 0 }}
       animate={{ scale: 1, opacity: 1 }}
       transition={{ type: 'spring', stiffness: 260, damping: 20, delay: 1.5 }}

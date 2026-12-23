@@ -8,7 +8,7 @@ import SplitFlapText from '../reactbits/SplitFlapText';
 // --- Premium 3D Tilt Card Component ---
 const ProjectCard = ({ project, handleDemoClick }) => {
   const hasLiveUrl = project.liveUrl && project.liveUrl !== '#';
-  const hasGithubUrl = project.githubUrl && project.githubUrl !== '#projects';
+  const hasGithubUrl = project.githubUrl && project.githubUrl !== '#' && project.githubUrl !== '#projects';
 
   // 3D Tilt Physics
   const x = useMotionValue(0);

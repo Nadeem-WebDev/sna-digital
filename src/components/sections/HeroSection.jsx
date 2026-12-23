@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { ArrowRight, Sparkles } from 'lucide-react';
+import { useMagneticButton } from '../../hooks/useAnimations';
 
 // Moves the hexagon glow; CSS variables avoid a React re-render per mouse move
 const trackHexGlow = (e) => {
@@ -9,6 +10,9 @@ const trackHexGlow = (e) => {
 };
 
 export const HeroSection = () => {
+  const projectsMagnetic = useMagneticButton({ strength: 0.22, maxOffset: 10 });
+  const connectMagnetic = useMagneticButton({ strength: 0.22, maxOffset: 10 });
+
   return (
     <section
       onMouseMove={trackHexGlow}
@@ -49,12 +53,12 @@ export const HeroSection = () => {
           initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }}
           className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto"
         >
-          <a href="#projects" className="h-14 px-8 rounded-xl bg-gradient-to-r from-orange-500 to-rose-500 text-white font-bold flex items-center justify-center gap-2 hover:opacity-90 transition-opacity w-full sm:w-auto min-w-[200px]">
+          <motion.a href="#projects" {...projectsMagnetic} className="h-14 px-8 rounded-xl bg-gradient-to-r from-orange-500 to-rose-500 text-white font-bold flex items-center justify-center gap-2 hover:opacity-90 transition-opacity w-full sm:w-auto min-w-[200px] will-change-transform">
             View Projects <ArrowRight className="w-5 h-5" />
-          </a>
-          <a href="#contact" className="h-14 px-8 rounded-xl bg-panel border border-edge-strong text-fg font-bold flex items-center justify-center gap-2 hover:bg-inset transition-all w-full sm:w-auto min-w-[200px]">
+          </motion.a>
+          <motion.a href="#contact" {...connectMagnetic} className="h-14 px-8 rounded-xl bg-panel border border-edge-strong text-fg font-bold flex items-center justify-center gap-2 hover:bg-inset transition-colors w-full sm:w-auto min-w-[200px] will-change-transform">
             Let's Connect
-          </a>
+          </motion.a>
         </motion.div>
       </div>
     </section>

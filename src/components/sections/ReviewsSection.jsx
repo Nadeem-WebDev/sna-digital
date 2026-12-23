@@ -9,17 +9,17 @@ const reviews = [
     business: "Goregaon Luxury Salon",
   },
   {
-    text: "Their targeted Meta ad campaigns generated more qualified property walk-ins in one month than our previous marketing efforts did in six.",
+    text: "His targeted Meta ad campaigns generated more qualified property walk-ins in one month than our previous marketing efforts did in six.",
     author: "Rahul M.",
     business: "Western Suburbs Realty",
   },
   {
-    text: "Working with them was seamless. They understood our brand vision and delivered a website that exceeded our expectations.",
+    text: "Working with Nadeem was seamless. He understood our brand vision and delivered a website that exceeded our expectations.",
     author: "Anjali K.",
     business: "Boutique Cafe Mumbai",
   },
   {
-    text: "Our lead generation skyrocketed after they revamped our landing pages and optimized our Google Ads. Highly recommended!",
+    text: "Our lead generation skyrocketed after he revamped our landing pages and optimized our Google Ads. Highly recommended!",
     author: "Vikram D.",
     business: "Veda Legal Services",
   }

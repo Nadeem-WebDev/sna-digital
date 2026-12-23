@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Send, Mail, CheckCircle2, Loader2 } from 'lucide-react';
 import { FiGithub, FiLinkedin, FiInstagram } from 'react-icons/fi';
-import emailjs from '@emailjs/browser';
 import ReactGA from 'react-ga4';
 
 const socialLinks = [
@@ -73,26 +72,26 @@ export const ContactSection = () => {
           <div className="space-y-6 mb-10 w-full">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
               <div className="w-full">
-                <label className="block text-sm font-medium text-fg-soft mb-3">Name</label>
+                <label htmlFor="contact-name" className="block text-sm font-medium text-fg-soft mb-3">Name</label>
                 <input 
-                  type="text" name="name" required value={formData.name} onChange={handleChange}
+                  id="contact-name" type="text" name="name" autoComplete="name" required value={formData.name} onChange={handleChange}
                   className="w-full px-5 py-4 bg-page border border-contrast/10 rounded-xl text-fg placeholder-subtle focus:outline-none focus:border-orange-500 transition-colors" 
                   placeholder="John Doe" 
                 />
               </div>
               <div className="w-full">
-                <label className="block text-sm font-medium text-fg-soft mb-3">Email</label>
+                <label htmlFor="contact-email" className="block text-sm font-medium text-fg-soft mb-3">Email</label>
                 <input 
-                  type="email" name="email" required value={formData.email} onChange={handleChange}
+                  id="contact-email" type="email" name="email" autoComplete="email" required value={formData.email} onChange={handleChange}
                   className="w-full px-5 py-4 bg-page border border-contrast/10 rounded-xl text-fg placeholder-subtle focus:outline-none focus:border-orange-500 transition-colors" 
                   placeholder="john@example.com" 
                 />
               </div>
             </div>
             <div className="w-full">
-              <label className="block text-sm font-medium text-fg-soft mb-3">Message</label>
+              <label htmlFor="contact-message" className="block text-sm font-medium text-fg-soft mb-3">Message</label>
               <textarea 
-                rows={5} name="message" required value={formData.message} onChange={handleChange}
+                id="contact-message" rows={5} name="message" required value={formData.message} onChange={handleChange}
                 className="w-full px-5 py-4 bg-page border border-contrast/10 rounded-xl text-fg placeholder-subtle focus:outline-none focus:border-orange-500 transition-colors resize-none" 
                 placeholder="Tell me about your business goals..." 
               />
